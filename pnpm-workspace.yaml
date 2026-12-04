@@ -5,5 +5,10 @@ allowBuilds:
 ignoredBuiltDependencies:
   - electron-winstaller
 overrides:
-  # GHSA-g3hv-75wg-m249 is only fixed in minimatch 11
-  'minimatch@>=7.0.0 <11.0.1': ^11.0.1
+  # GHSA-g3hv-75wg-m249, GHSA-cf2h-pxjq-68xw, GHSA-hqmv-qgp3-jx75 and GHSA-c859-jr93-m5j4 are only fixed in minimatch 11
+  'minimatch@>=7.0.0 <11.0.8': ^11.0.8
+  # The tar advisories are only fixed in tar 8; electron-builder still asks for tar 7.
+  # node-gyp's header download does not work with tar 8, it only runs for native modules, which we do not have
+  'tar@<8.0.2': ^8.0.2
+  # GHSA-ghv9-86vm-4v8m
+  'cross-spawn@<7.1.0': ^7.1.0
